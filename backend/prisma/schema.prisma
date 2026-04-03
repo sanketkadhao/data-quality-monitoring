@@ -1,0 +1,286 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Authentication & Authorization
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String   // hashed
+  firstName String?
+  lastName  String?
+  role      String   @default("viewer") // admin, editor, viewer
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  dataSources DataSource[]
+  rules       QualityRule[]
+  alerts      Alert[]
+  ruleExecution RuleExecution[]
+
+  @@index([email])
+}
+
+// Data Source Configuration
+model DataSource {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  type         String   // postgres, mysql, mongodb, bigquery, snowflake, redshift
+  credentials  Json     // encrypted in production
+  config       Json?    // additional configuration
+  active       Boolean  @default(true)
+  lastValidated DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  datasets  Dataset[]
+  metrics   DQMetric[]
+
+  @@index([userId])
+  @@index([type])
+}
+
+// Dataset (table/collection monitoring)
+model Dataset {
+  id               String   @id @default(cuid())
+  name             String
+  description      String?
+  schema           Json     // current schema snapshot
+  previousSchema   Json?    // previous schema for drift detection
+  primaryKeys      String[] // list of primary key columns
+  active           Boolean  @default(true)
+  lastProfiled     DateTime?
+  recordCount      BigInt   @default(0)
+  lastDataCheck    DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  dataSourceId String
+  dataSource   DataSource @relation(fields: [dataSourceId], references: [id], onDelete: Cascade)
+
+  rules              QualityRule[]
+  metrics            DQMetric[]
+  schemaChanges      SchemaChange[]
+  profileSnapshots   ProfileSnapshot[]
+  anomalies          AnomalyScore[]
+
+  @@unique([dataSourceId, name])
+  @@index([dataSourceId])
+}
+
+// Schema Change History (for drift detection)
+model SchemaChange {
+  id          String   @id @default(cuid())
+  changeType  String   // added_column, removed_column, type_changed, etc.
+  columnName  String?
+  oldValue    String?
+  newValue    String?
+  description String?
+  severity    String   @default("info") // info, warning, error
+  detected    Boolean  @default(false) // was it detected by our system?
+  createdAt   DateTime @default(now())
+
+  datasetId String
+  dataset   Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  @@index([datasetId])
+  @@index([createdAt])
+}
+
+// Data Quality Rules
+model QualityRule {
+  id              String   @id @default(cuid())
+  name            String
+  description     String?
+  type            String   // schema_validation, completeness, uniqueness, range, custom_sql, custom_js, statistical
+  ruleConfig      Json     // rule-specific configuration
+  enabled         Boolean  @default(true)
+  severity        String   @default("warning") // info, warning, error, critical
+  failureThreshold Float   @default(0.0) // % of records that can fail
+  active          Boolean  @default(true)
+  lastRun         DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  datasetId String
+  dataset   Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+
+  executions RuleExecution[]
+  alerts     Alert[]
+
+  @@index([datasetId])
+  @@index([enabled])
+  @@index([type])
+}
+
+// Rule Execution History
+model RuleExecution {
+  id            String   @id @default(cuid())
+  status        String   // success, failed, error
+  recordsChecked BigInt   @default(0)
+  recordsFailed BigInt   @default(0)
+  recordsPassed BigInt   @default(0)
+  failureRate   Float    @default(0.0) // percentage
+  executionTime Int      // milliseconds
+  details       Json?    // detailed results
+  error         String?
+  startedAt     DateTime @default(now())
+  completedAt   DateTime?
+
+  ruleId String
+  rule   QualityRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User      @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([ruleId])
+  @@index([status])
+  @@index([startedAt])
+}
+
+// Data Quality Metrics (time-series)
+model DQMetric {
+  id           String   @id @default(cuid())
+  metricType   String   // quality_score, completeness, uniqueness, freshness, etc.
+  metricValue  Float
+  timestamp    DateTime @default(now())
+  metadata     Json?
+
+  datasetId String
+  dataset   Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  dataSourceId String
+  dataSource   DataSource @relation(fields: [dataSourceId], references: [id], onDelete: Cascade)
+
+  @@index([datasetId])
+  @@index([timestamp])
+  @@index([metricType])
+}
+
+// Statistical Profiles (snapshots for anomaly detection)
+model ProfileSnapshot {
+  id          String   @id @default(cuid())
+  profileData Json     // statistical summary
+  snapshotAt  DateTime @default(now())
+
+  datasetId String
+  dataset   Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  @@index([datasetId])
+  @@index([snapshotAt])
+}
+
+// Anomaly Detection Results
+model AnomalyScore {
+  id          String   @id @default(cuid())
+  anomalyType String   // statistical, pattern, distribution, etc.
+  score       Float    // 0-1 confidence score
+  severity    String   // low, medium, high, critical
+  description String
+  details     Json?
+  resolved    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  datasetId String
+  dataset   Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  @@index([datasetId])
+  @@index([severity])
+  @@index([createdAt])
+}
+
+// Alerts Configuration
+model Alert {
+  id              String   @id @default(cuid())
+  name            String
+  description     String?
+  condition       String   // when to trigger the alert
+  enabled         Boolean  @default(true)
+  notificationChannels String[] // email, slack, webhook, etc.
+  targets         Json     // who to notify (emails, slack channels, etc.)
+  escalation      Json?    // escalation policy
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  ruleId String
+  rule   QualityRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User      @relation(fields: [userId], references: [id])
+
+  triggeredAlerts TriggeredAlert[]
+
+  @@index([ruleId])
+  @@index([enabled])
+}
+
+// Triggered Alerts (events)
+model TriggeredAlert {
+  id          String   @id @default(cuid())
+  status      String   @default("open") // open, acknowledged, resolved, dismissed
+  severity    String
+  message     String
+  details     Json?
+  triggeredAt DateTime @default(now())
+  acknowledgedAt DateTime?
+  acknowledgedBy String?
+  resolvedAt  DateTime?
+
+  alertId String
+  alert   Alert      @relation(fields: [alertId], references: [id], onDelete: Cascade)
+
+  notifications Notification[]
+
+  @@index([alertId])
+  @@index([status])
+  @@index([triggeredAt])
+}
+
+// Notification Status (for tracking sent alerts)
+model Notification {
+  id              String   @id @default(cuid())
+  channel         String   // email, slack, webhook, teams
+  recipient       String
+  status          String   @default("pending") // pending, sent, failed, bounced
+  retries         Int      @default(0)
+  error           String?
+  sentAt          DateTime?
+  createdAt       DateTime @default(now())
+
+  triggeredAlertId String
+  triggeredAlert   TriggeredAlert @relation(fields: [triggeredAlertId], references: [id], onDelete: Cascade)
+
+  @@index([triggeredAlertId])
+  @@index([status])
+}
+
+// Audit Log (for compliance)
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  resource  String
+  details   Json?
+  userId    String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([action])
+}

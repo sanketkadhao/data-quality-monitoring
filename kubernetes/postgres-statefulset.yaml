@@ -1,0 +1,99 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dqm-postgres-pvc
+  namespace: dqm
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: standard
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: dqm-postgres
+  namespace: dqm
+spec:
+  serviceName: dqm-postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dqm-postgres
+  template:
+    metadata:
+      labels:
+        app: dqm-postgres
+    spec:
+      containers:
+      - name: postgres
+        image: timescale/timescaledb:latest-pg15
+        ports:
+        - containerPort: 5432
+          name: postgres
+        env:
+        - name: POSTGRES_USER
+          value: "dqm_user"
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: dqm-secrets
+              key: postgres-password
+        - name: POSTGRES_DB
+          value: "real_time_dqm"
+        - name: PGDATA
+          value: "/var/lib/postgresql/data/pgdata"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        volumeMounts:
+        - name: postgres-storage
+          mountPath: /var/lib/postgresql/data
+        livenessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - pg_isready -U dqm_user
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - pg_isready -U dqm_user
+          initialDelaySeconds: 10
+          periodSeconds: 5
+      volumes:
+      - name: postgres-storage
+        persistentVolumeClaim:
+          claimName: dqm-postgres-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dqm-postgres
+  namespace: dqm
+spec:
+  clusterIP: None
+  ports:
+  - port: 5432
+    targetPort: 5432
+  selector:
+    app: dqm-postgres
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dqm-secrets
+  namespace: dqm
+type: Opaque
+stringData:
+  postgres-password: "dqm_password"

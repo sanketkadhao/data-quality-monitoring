@@ -1,0 +1,47 @@
+{
+  "dashboard": {
+    "title": "Data Quality Monitoring Overview",
+    "description": "Real-time monitoring dashboard for DQM system",
+    "tags": ["data-quality"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "title": "Quality Score",
+        "targets": [
+          {
+            "expr": "data_quality_score{metric_type=\"overall\"}"
+          }
+        ],
+        "type": "gauge"
+      },
+      {
+        "title": "Records Processed",
+        "targets": [
+          {
+            "expr": "records_processed_total"
+          }
+        ],
+        "type": "graph"
+      },
+      {
+        "title": "Anomalies Detected",
+        "targets": [
+          {
+            "expr": "anomalies_detected_total"
+          }
+        ],
+        "type": "stat"
+      },
+      {
+        "title": "Alerts Triggered",
+        "targets": [
+          {
+            "expr": "alerts_triggered_total"
+          }
+        ],
+        "type": "stat"
+      }
+    ]
+  },
+  "overwrite": true
+}
