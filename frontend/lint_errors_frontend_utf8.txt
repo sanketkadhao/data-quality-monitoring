@@ -1,0 +1,61 @@
+﻿
+> real-time-dqm-frontend@1.0.0 lint
+> eslint src --ext .ts,.tsx
+
+node.exe : 
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (:  
+  String) [], RemoteExc   
+ eption
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+Oops! Something went 
+wrong! :(
+
+ESLint: 8.57.1
+
+ESLint couldn't find the 
+plugin "eslint-plugin-reac
+t-hooks".
+
+(The package "eslint-plugi
+n-react-hooks" was not 
+found when loaded as a 
+Node module from the 
+directory "D:\project 
+file\Real-Time Data 
+Quality 
+Monitoring\frontend".)
+
+It's likely that the 
+plugin isn't installed 
+correctly. Try 
+reinstalling by running 
+the following:
+
+    npm install eslint-plu
+gin-react-hooks@latest 
+--save-dev
+
+The plugin "eslint-plugin-
+react-hooks" was 
+referenced from the 
+config file in 
+".eslintrc.cjs".
+
+If you still can't figure 
+out the problem, please 
+stop by https://eslint.org
+/chat/help to chat with 
+the team.
+

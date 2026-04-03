@@ -1,0 +1,46 @@
+﻿
+> real-time-dqm-frontend@1.0.0 lint
+> eslint src --ext .ts,.tsx
+
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\App.tsx
+  1:1  error  Definition for rule 'react-refresh/only-export-components' was not found  react-refresh/only-export-components
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\components\Layout.tsx
+  1:1  error  Definition for rule 'react-refresh/only-export-components' was not found  react-refresh/only-export-components
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\lib\api.ts
+  1:1  error  Definition for rule 'react-refresh/only-export-components' was not found  react-refresh/only-export-components
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\lib\types.ts
+  1:1  error  Definition for rule 'react-refresh/only-export-components' was not found  react-refresh/only-export-components
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\main.tsx
+  1:1  error  Definition for rule 'react-refresh/only-export-components' was not found  react-refresh/only-export-components
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\pages\Alerts.tsx
+  1:1  error  Definition for rule 'react-refresh/only-export-components' was not found  react-refresh/only-export-components
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\pages\Dashboard.tsx
+  1:1  error  Definition for rule 'react-refresh/only-export-components' was not found  react-refresh/only-export-components
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\pages\DataSources.tsx
+  1:1  error  Definition for rule 'react-refresh/only-export-components' was not found  react-refresh/only-export-components
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\pages\DatasetDetails.tsx
+   1:1  error    Definition for rule 'react-refresh/only-export-components' was not found                                        react-refresh/only-export-components
+  52:6  warning  React Hook useEffect has a missing dependency: 'loadDetails'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  59:6  warning  React Hook useEffect has a missing dependency: 'loadEntries'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\pages\Datasets.tsx
+  1:1  error  Definition for rule 'react-refresh/only-export-components' was not found  react-refresh/only-export-components
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\pages\Rules.tsx
+   1:1  error    Definition for rule 'react-refresh/only-export-components' was not found                                 react-refresh/only-export-components
+  25:6  warning  React Hook useEffect has a missing dependency: 'load'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\project file\Real-Time Data Quality Monitoring\frontend\src\vite-env.d.ts
+  1:1  error  Definition for rule 'react-refresh/only-export-components' was not found  react-refresh/only-export-components
+
+Γ£û 15 problems (12 errors, 3 warnings)
+

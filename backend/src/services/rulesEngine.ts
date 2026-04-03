@@ -385,7 +385,7 @@ export class RulesEngine {
       };
     }
 
-    let failedRecords: any[] = [];
+    const failedRecords: any[] = [];
 
     if (method === 'zscore') {
       const mean = values.reduce((a, b) => a + b) / values.length;

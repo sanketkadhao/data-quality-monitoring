@@ -1,0 +1,281 @@
+﻿
+> real-time-dqm-backend@1.0.0 test
+> jest
+
+node.exe : PASS tests/qual
+ityEngine.test.ts
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (P  
+  ASS tests/qualityEngi   
+ ne.test.ts:String) []    
+, RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+  ΓùÅ Console
+
+    console.log
+      [32minfo[39m: 
+Profiling dataset: 
+test_dataset 
+{"recordCount":3}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Profiling dataset: 
+empty_dataset 
+{"recordCount":0}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Profiling dataset: 
+types_test 
+{"recordCount":2}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Profiling dataset: 
+outlier_test 
+{"recordCount":101}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Detecting anomalies 
+{"recordCount":101}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Profiling dataset: 
+null_test 
+{"recordCount":4}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Detecting anomalies 
+{"recordCount":4}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Profiling dataset: 
+score_test 
+{"recordCount":2}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Detecting anomalies 
+{"recordCount":2}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Profiling dataset: 
+high_null 
+{"recordCount":10}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Detecting anomalies 
+{"recordCount":10}
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+PASS 
+tests/rulesEngine.test.ts
+  ΓùÅ Console
+
+    console.log
+      [32minfo[39m: 
+Executing rule: Test 
+Completeness 
+(completeness)
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Executing rule: Test 
+Uniqueness (uniqueness)
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Executing rule: Test 
+Range (range)
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Executing rule: Test 
+Custom JS (custom_js)
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Executing rule: Test 
+Statistical (statistical)
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Executing rule: Test 
+Threshold (completeness)
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Executing rule: Test 
+Threshold Exceeded 
+(completeness)
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Executing 2 rules
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Executing rule: Rule 1 
+(completeness)
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+          at Array.map 
+(<anonymous>)
+
+    console.log
+      [32minfo[39m: 
+Executing rule: Rule 2 
+(uniqueness)
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+          at Array.map 
+(<anonymous>)
+
+    console.log
+      [32minfo[39m: 
+Executing 2 rules
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+
+    console.log
+      [32minfo[39m: 
+Executing rule: Rule 2 
+(uniqueness)
+
+      at Console.log (node
+_modules/winston/lib/winst
+on/transports/console.js:8
+7:23)
+          at Array.map 
+(<anonymous>)
+
+
+Test Suites: 2 passed, 2 
+total
+Tests:       22 passed, 
+22 total
+Snapshots:   0 total
+Time:        2.676 s, 
+estimated 4 s
+Ran all test suites.
